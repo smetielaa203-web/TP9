@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Tableaux et Syntaxe ES6+ en JavaScript | ISET Charguia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <header class="bg-white border-bottom shadow-sm py-3 mb-4">
+        <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <img src="../images/logo-isetch.webp" alt="Logo ISET Charguia" height="70" class="rounded">
+                <div>
+                    <span class="badge bg-primary mb-1">Département Technologies de l'Informatique</span>
+                    <h1 class="h4 mb-0 fw-bold text-dark">Quiz : Méthodes de Tableaux et Syntaxe ES6+</h1>
+                </div>
+            </div>
+            <div>
+                <div class="text-md-end mb-2">
+                    <span class="badge text-bg-secondary fs-6" id="badge-questions">10 questions</span>
+                </div>
+                <div>
+                    <a href="../index.html" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-2 fw-semibold px-3 py-2 shadow-sm text-decoration-none">
+                        <i class="bi bi-arrow-left"></i> Retour au sommaire du TP
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="container my-auto mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+
+                <!-- Tableau de référence pour toutes les questions -->
+                <div class="card border-primary border-2 shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white fw-semibold">
+                        <i class="bi bi-code-slash me-2"></i>Tableau de référence utilisé pour l'ensemble du quiz
+                    </div>
+                    <div class="card-body bg-white">
+                        <p class="mb-2 text-muted small">Considérez la déclaration JavaScript suivante pour répondre à toutes les questions ci-dessous :</p>
+                        <pre class="bg-dark text-light p-3 rounded mb-0"><code>const nombres = [4, 15, 8, 23, 42, 16];</code></pre>
+                    </div>
+                </div>
+
+                <!-- Zone d'affichage du score -->
+                <div id="zone-resultat" class="alert d-none shadow-sm mb-4" role="alert">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div>
+                            <h4 class="alert-heading mb-1" id="titre-resultat">Résultat du quiz</h4>
+                            <p class="mb-0" id="texte-resultat"></p>
+                        </div>
+                        <span class="badge bg-dark fs-5 px-3 py-2" id="score-badge">0 / 10</span>
+                    </div>
+                </div>
+
+                <!-- Formulaire du Quiz -->
+                <form id="quiz-form">
+                    <div id="conteneur-questions" class="vstack gap-4">
+                        <!-- Les questions seront injectées ici en JavaScript -->
+                    </div>
+
+                    <div class="card border-0 shadow-sm mt-4">
+                        <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <span class="text-muted small">Vérifiez toutes vos réponses avant de valider.</span>
+                            <div class="d-flex gap-2">
+                                <button type="button" id="btn-reset" class="btn btn-outline-secondary">
+                                    Réinitialiser
+                                </button>
+                                <button type="submit" id="btn-valider" class="btn btn-primary px-4 fw-semibold">
+                                    Valider mes réponses
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white-50 text-center py-3 mt-auto">
+        <div class="container">
+            <small>ISET Charguia — Cours Développement Web Côté Client (JavaScript)</small>
+        </div>
+    </footer>
+
+    <!-- Logique JavaScript du Quiz -->
+    <script>
+        const questions = [
+            {
+                id: "q1",
+                question: "Que renvoie l'instruction : nombres.includes(23) ?",
+                options: [
+                    "3 (l'indice de l'élément 23)",
+                    "true",
+                    "[23]",
+                    "23"
+                ],
+                reponse: 1,
+                explication: "La méthode includes() vérifie la présence d'une valeur dans le tableau et renvoie un booléen (true ou false)."
+            },
+            {
+                id: "q2",
+                question: "Quelle valeur renvoie l'expression : nombres.find(n => n > 15) ?",
+                options: [
+                    "[23, 42, 16]",
+                    "true",
+                    "23",
+                    "3"
+                ],
+                reponse: 2,
+                explication: "find() parcourt le tableau de gauche à droite et renvoie uniquement la valeur du PREMIER élément qui satisfait la condition (ici 23, car 15 n'est pas strictement supérieur à 15)."
+            },
+            {
+                id: "q3",
+                question: "Quel tableau obtient-on avec l'instruction : nombres.filter(n => n % 2 !== 0) ?",
+                options: [
+                    "[15, 23]",
+                    "[4, 8, 42, 16]",
+                    "15",
+                    "[false, true, false, true, false, false]"
+                ],
+                reponse: 0,
+                explication: "filter() crée un nouveau tableau contenant tous les éléments qui vérifient la condition (ici les nombres impairs : 15 et 23)."
+            },
+            {
+                id: "q4",
+                question: "Quel est le résultat de l'expression : nombres.map(n => n * 2) ?",
+                options: [
+                    "216",
+                    "[8, 30, 16, 46, 84, 32]",
+                    "Le tableau nombres d'origine est modifié directement en [8, 30, 16, 46, 84, 32]",
+                    "undefined"
+                ],
+                reponse: 1,
+                explication: "map() applique une transformation à chaque élément et retourne un NOUVEAU tableau de même taille sans modifier le tableau d'origine."
+            },
+            {
+                id: "q5",
+                question: "Que renvoie l'instruction : const res = nombres.forEach(n => n + 1); ?",
+                options: [
+                    "[5, 16, 9, 24, 43, 17]",
+                    "108",
+                    "undefined",
+                    "true"
+                ],
+                reponse: 2,
+                explication: "forEach() sert uniquement à exécuter un traitement (comme un affichage) sur chaque élément : elle renvoie toujours undefined."
+            },
+            {
+                id: "q6",
+                question: "Quelle valeur renvoie : nombres.reduce((acc, val) => acc + val, 0) ?",
+                options: [
+                    "[4, 19, 27, 50, 92, 108]",
+                    "108",
+                    "6",
+                    "42"
+                ],
+                reponse: 1,
+                explication: "reduce() accumule les valeurs du tableau en une seule valeur finale : 0 + 4 + 15 + 8 + 23 + 42 + 16 = 108."
+            },
+            {
+                id: "q7",
+                question: "Quel est le résultat de : nombres.find(n => n > 100) ?",
+                options: [
+                    "false",
+                    "-1",
+                    "[]",
+                    "undefined"
+                ],
+                reponse: 3,
+                explication: "Si aucun élément ne correspond au critère de recherche, find() renvoie undefined (contrairement à filter() qui renverrait un tableau vide [])."
+            },
+            {
+                id: "q8",
+                question: "Que contient la variable nouveauTab après : const nouveauTab = [100, ...nombres, 200]; ?",
+                options: [
+                    "[100, [4, 15, 8, 23, 42, 16], 200]",
+                    "[100, 4, 15, 8, 23, 42, 16, 200]",
+                    "Une erreur de syntaxe",
+                    "[4, 15, 8, 23, 42, 16, 100, 200]"
+                ],
+                reponse: 1,
+                explication: "L'opérateur de décomposition (spread operator ...) étale individuellement tous les éléments du tableau nombres à l'intérieur du nouveau tableau."
+            },
+{
+                id: "q9",
+                question: "Que va afficher le code suivant : let cpt = 0; nombres.forEach(n => { if (n >= 15) cpt++; }); console.log(cpt);",
+                options: [
+                    "6",
+                    "4",
+                    "[15, 23, 42, 16]",
+                    "undefined"
+                ],
+                reponse: 1,
+                explication: "forEach() exécute la fonction fléchée pour chaque élément du tableau. Quatre éléments sont supérieurs ou égaux à 15 (15, 23, 42 et 16), donc le compteur cpt vaut 4."
+            },
+            {
+                id: "q10",
+                question: "Quelle instruction permet de créer une copie indépendante (superficielle) du tableau nombres avec ES6+ ?",
+                options: [
+                    "const copie = nombres;",
+                    "const copie = [...nombres];",
+                    "const copie = nombres.includes();",
+                    "const copie = nombres.find();"
+                ],
+                reponse: 1,
+                explication: "Faire const copie = nombres copie seulement la référence mémoire. L'écriture [...nombres] crée un nouveau tableau contenant les mêmes valeurs."
+            }
+        ];
+
+        const conteneurQuestions = document.getElementById("conteneur-questions");
+        const quizForm = document.getElementById("quiz-form");
+        const zoneResultat = document.getElementById("zone-resultat");
+        const titreResultat = document.getElementById("titre-resultat");
+        const texteResultat = document.getElementById("texte-resultat");
+        const scoreBadge = document.getElementById("score-badge");
+        const badgeQuestions = document.getElementById("badge-questions");
+        const btnReset = document.getElementById("btn-reset");
+        const btnValider = document.getElementById("btn-valider");
+
+        badgeQuestions.textContent = `${questions.length} questions`;
+
+        function afficherQuiz() {
+            conteneurQuestions.innerHTML = "";
+            questions.forEach((q, index) => {
+                const optionsHTML = q.options.map((opt, i) => `
+                    <div class="form-check p-2 ps-5 border rounded mb-2 bg-white" id="wrapper-${q.id}-${i}">
+                        <input class="form-check-input" type="radio" name="${q.id}" id="${q.id}_opt${i}" value="${i}">
+                        <label class="form-check-label w-100" for="${q.id}_opt${i}">
+                            ${opt.replace(/</g, "&lt;").replace(/>/g, "&gt;")}
+                        </label>
+                    </div>
+                `).join("");
+
+                const carteHTML = `
+                    <div class="card border-0 shadow-sm" id="card-${q.id}">
+                        <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-primary">Question ${index + 1} / ${questions.length}</span>
+                            <span class="badge d-none" id="statut-${q.id}"></span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-title fw-semibold fs-6 mb-3">
+                                ${q.question.replace(/</g, "&lt;").replace(/>/g, "&gt;")}
+                            </p>
+                            <div>${optionsHTML}</div>
+                            <div class="alert alert-info mt-3 mb-0 d-none" id="explication-${q.id}">
+                                <strong>Explication :</strong> ${q.explication.replace(/</g, "&lt;").replace(/>/g, "&gt;")}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                conteneurQuestions.insertAdjacentHTML("beforeend", carteHTML);
+            });
+        }
+
+        quizForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            let score = 0;
+
+            questions.forEach((q) => {
+                const choixUtilisateur = document.querySelector(`input[name="${q.id}"]:checked`);
+                const statutBadge = document.getElementById(`statut-${q.id}`);
+                const explicationDiv = document.getElementById(`explication-${q.id}`);
+                const card = document.getElementById(`card-${q.id}`);
+
+                document.querySelectorAll(`input[name="${q.id}"]`).forEach(input => input.disabled = true);
+
+                const bonneWrapper = document.getElementById(`wrapper-${q.id}-${q.reponse}`);
+                bonneWrapper.classList.remove("bg-white");
+                bonneWrapper.classList.add("bg-success-subtle", "border-success");
+
+                statutBadge.classList.remove("d-none");
+                explicationDiv.classList.remove("d-none");
+
+                if (choixUtilisateur && parseInt(choixUtilisateur.value) === q.reponse) {
+                    score++;
+                    statutBadge.textContent = "Correct";
+                    statutBadge.className = "badge bg-success";
+                    card.classList.add("border", "border-success");
+                } else {
+                    statutBadge.textContent = choixUtilisateur ? "Incorrect" : "Non répondu";
+                    statutBadge.className = "badge bg-danger";
+                    card.classList.add("border", "border-danger");
+
+                    if (choixUtilisateur) {
+                        const mauvaiseWrapper = document.getElementById(`wrapper-${q.id}-${choixUtilisateur.value}`);
+                        mauvaiseWrapper.classList.remove("bg-white");
+                        mauvaiseWrapper.classList.add("bg-danger-subtle", "border-danger");
+                    }
+                }
+            });
+
+            zoneResultat.classList.remove("d-none", "alert-success", "alert-warning", "alert-danger");
+            scoreBadge.textContent = `${score} / ${questions.length}`;
+
+            if (score >= 8) {
+                zoneResultat.classList.add("alert-success");
+                titreResultat.textContent = "Excellent travail !";
+                texteResultat.textContent = "Vous maîtrisez très bien les méthodes de tableaux et l'opérateur de décomposition ES6+.";
+            } else if (score >= 5) {
+                zoneResultat.classList.add("alert-warning");
+                titreResultat.textContent = "Résultat encourageant";
+                texteResultat.textContent = "Les bases sont acquises, relisez les explications ci-dessous pour consolider vos acquis.";
+            } else {
+                zoneResultat.classList.add("alert-danger");
+                titreResultat.textContent = "À retravailler";
+                texteResultat.textContent = "Prenez le temps de revoir le chapitre sur les méthodes de l'objet Array et le spread operator.";
+            }
+
+            btnValider.disabled = true;
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        btnReset.addEventListener("click", () => {
+            zoneResultat.classList.add("d-none");
+            btnValider.disabled = false;
+            afficherQuiz();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        afficherQuiz();
+    </script>
+</body>
+</html>
